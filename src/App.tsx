@@ -104,7 +104,7 @@ export default function App() {
   // Listen to browser history / direct URL paths
   useEffect(() => {
     const syncRoute = () => {
-      const path = window.location.pathname.toLowerCase();
+      const path = (window.location.pathname + window.location.hash).toLowerCase();
       if (path.includes('hrservices')) {
         setActiveCategory('hr');
         setTransitionState('portal');
@@ -130,7 +130,11 @@ export default function App() {
     syncRoute();
 
     window.addEventListener('popstate', syncRoute);
-    return () => window.removeEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
   }, [activeCategory]);
 
   // Derive CSS classes from transitionState
