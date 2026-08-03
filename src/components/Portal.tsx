@@ -1,12 +1,22 @@
 import { ArrowLeft, Clock, Phone, Mail } from 'lucide-react';
 import React from 'react';
+import { ConsultingPortal } from './ConsultingPortal';
+import { HRPortal } from './HRPortal';
 
 interface PortalProps {
   category: string;
+  categoryId: string;
   onBack: () => void;
 }
 
-export const Portal: React.FC<PortalProps> = ({ category, onBack }) => {
+export const Portal: React.FC<PortalProps> = ({ category, categoryId, onBack }) => {
+  if (categoryId === 'consulting') {
+    return <ConsultingPortal onBack={onBack} />;
+  }
+  if (categoryId === 'hr') {
+    return <HRPortal onBack={onBack} />;
+  }
+
   return (
     <div className="portal-wrap">
       {/* Ghost background text */}

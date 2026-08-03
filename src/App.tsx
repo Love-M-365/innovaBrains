@@ -192,6 +192,7 @@ export default function App() {
       <div ref={portalRef} className={portalClass}>
         <Portal
           category={selectedData?.title || ''}
+          categoryId={selectedData?.id || ''}
           onBack={handleBack}
         />
       </div>
