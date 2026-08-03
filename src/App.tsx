@@ -67,7 +67,15 @@ export default function App() {
   );
 
   const handleCategoryClick = useCallback((id: string) => {
-    // 1. Start exit animation on landing
+    // Update browser URL path dynamically
+    if (id === 'hr') {
+      window.history.pushState(null, "", "/hrservices");
+    } else if (id === 'consulting') {
+      window.history.pushState(null, "", "/business");
+    } else {
+      window.history.pushState(null, "", `/${id}`);
+    }
+
     setTransitionState('entering-portal');
     setActiveCategory(id);
   }, []);
@@ -89,8 +97,41 @@ export default function App() {
   }, [transitionState]);
 
   const handleBack = useCallback(() => {
+    window.history.pushState(null, "", "/");
     setTransitionState('leaving-portal');
   }, []);
+
+  // Listen to browser history / direct URL paths
+  useEffect(() => {
+    const syncRoute = () => {
+      const path = window.location.pathname.toLowerCase();
+      if (path.includes('hrservices')) {
+        setActiveCategory('hr');
+        setTransitionState('portal');
+      } else if (path.includes('business') || path.includes('busisness')) {
+        setActiveCategory('consulting');
+        setTransitionState('portal');
+      } else if (path.includes('travel')) {
+        setActiveCategory('travel');
+        setTransitionState('portal');
+      } else {
+        // If back to landing from portal
+        if (activeCategory) {
+          window.history.pushState(null, "", "/");
+          setTransitionState('leaving-portal');
+        } else {
+          setActiveCategory(null);
+          setTransitionState('idle');
+        }
+      }
+    };
+
+    // Initialize routing status on load
+    syncRoute();
+
+    window.addEventListener('popstate', syncRoute);
+    return () => window.removeEventListener('popstate', syncRoute);
+  }, [activeCategory]);
 
   // Derive CSS classes from transitionState
   const landingClass = [
