@@ -1149,7 +1149,7 @@ export const HRPortal: React.FC<HRPortalProps> = ({ onBack }) => {
                     <img src={h4} alt="Advisory Director" className="hr-spec-team-img" />
                   </div>
                   <div className="hr-spec-team-text">
-                    <span className="hr-spec-team-name">Sagar Arora</span>
+                    <span className="hr-spec-team-name">Arun Arora</span>
                     <span className="hr-spec-team-role">CEO & Founder, Innova Brains</span>
                   </div>
                 </div>
