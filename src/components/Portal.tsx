@@ -2,6 +2,7 @@ import { ArrowLeft, Clock, Phone, Mail } from 'lucide-react';
 import React from 'react';
 import { ConsultingPortal } from './ConsultingPortal';
 import { HRPortal } from './HRPortal';
+import { TravelPortal } from './TravelPortal';
 
 interface PortalProps {
   category: string;
@@ -10,6 +11,9 @@ interface PortalProps {
 }
 
 export const Portal: React.FC<PortalProps> = ({ category, categoryId, onBack }) => {
+  if (categoryId === 'travel') {
+    return <TravelPortal onBack={onBack} />;
+  }
   if (categoryId === 'consulting') {
     return <ConsultingPortal onBack={onBack} />;
   }
