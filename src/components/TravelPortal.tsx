@@ -26,8 +26,7 @@ import {
   ArrowUpRight,
   Landmark,
   Palmtree,
-  Mountain,
-  Sun
+  Mountain
 } from 'lucide-react';
 import './travel.css';
 
@@ -100,7 +99,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
   // Scroll attractions carousel left/right
   const scrollAttractions = (direction: 'left' | 'right') => {
     if (attractionCarouselRef.current) {
-      const scrollAmount = 320;
+      const scrollAmount = 300;
       attractionCarouselRef.current.scrollBy({
         left: direction === 'left' ? -scrollAmount : scrollAmount,
         behavior: 'smooth'
@@ -120,7 +119,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['travel-overview', 'travel-destinations', 'travel-attractions', 'travel-packages', 'travel-inquiry'];
-      const scrollPosition = window.scrollY + 220;
+      const scrollPosition = window.scrollY + 200;
 
       for (const sectionId of sections) {
         const el = document.getElementById(sectionId);
@@ -413,7 +412,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
     { label: 'Transfers', icon: Car, desc: 'Chauffeured AC Sedans & SUVs' },
     { label: 'Cruises', icon: Ship, desc: 'Backwater Houseboats & Ocean Lines' },
     { label: 'Monuments', icon: Landmark, desc: 'VIP Landmark & Temple Passes' },
-    { label: 'Activities', icon: Camera, desc: 'Safaris, Shrikara Rides & Excursions' },
+    { label: 'Activities', icon: Camera, desc: 'Safaris, Shikara Rides & Excursions' },
     { label: 'Visas', icon: FileText, desc: 'Expedited Processing & Assistance' }
   ], []);
 
@@ -449,20 +448,33 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
 
       {/* Main Sticky Navbar */}
       <nav className="travel-nav">
-        <div className="travel-nav-left">
-          <button className="travel-btn-back" onClick={onBack} type="button">
-            <ArrowLeft size={14} />
-            <span>Back</span>
-          </button>
-          
-          <div className="travel-logo" onClick={() => scrollToSection('travel-overview')}>
-            <div className="travel-logo-img">
-              <Compass size={18} />
+        <div className="travel-nav-top-row">
+          <div className="travel-nav-left">
+            <button className="travel-btn-back" onClick={onBack} type="button" aria-label="Back to Portal Selection">
+              <ArrowLeft size={14} />
+              <span>Back</span>
+            </button>
+            
+            <div className="travel-logo" onClick={() => scrollToSection('travel-overview')}>
+              <div className="travel-logo-img">
+                <Compass size={18} />
+              </div>
+              <div className="text-left">
+                <span className="travel-logo-text">Orchid Incoming</span>
+                <span className="travel-logo-sub">Innova Travel Platform</span>
+              </div>
             </div>
-            <div className="text-left">
-              <span className="travel-logo-text">Orchid Incoming</span>
-              <span className="travel-logo-sub">Innova Travel Platform</span>
-            </div>
+          </div>
+
+          {/* Navigation Direct CTA */}
+          <div className="travel-nav-actions">
+            <button 
+              onClick={() => scrollToSection('travel-inquiry')} 
+              className="travel-btn-inquire"
+            >
+              <Sparkles size={14} />
+              <span>Plan My Trip</span>
+            </button>
           </div>
         </div>
 
@@ -497,17 +509,6 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
             className={`travel-tab-btn ${activeSection === 'inquiry' ? 'active' : ''}`}
           >
             Plan Itinerary
-          </button>
-        </div>
-
-        {/* Navigation Direct CTA */}
-        <div className="travel-nav-actions">
-          <button 
-            onClick={() => scrollToSection('travel-inquiry')} 
-            className="travel-btn-inquire"
-          >
-            <Sparkles size={14} />
-            <span>Plan My Trip</span>
           </button>
         </div>
       </nav>
@@ -553,6 +554,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
                         value={formDestination} 
                         onChange={(e) => setFormDestination(e.target.value)}
                         className="travel-planner-select"
+                        aria-label="Target Travel Destination"
                       >
                         <optgroup label="✨ Top Indian States & Regions">
                           <option value="Rajasthan (Jaipur & Udaipur)">Rajasthan (Jaipur, Udaipur, Jodhpur)</option>
@@ -585,6 +587,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
                         value={formDuration} 
                         onChange={(e) => setFormDuration(e.target.value)}
                         className="travel-planner-select"
+                        aria-label="Trip Duration Length"
                       >
                         <option value="3-5 Days">3-5 Days Getaway</option>
                         <option value="6-9 Days">6-9 Days Classical Tour</option>
@@ -604,6 +607,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
                         value={formGuests} 
                         onChange={(e) => setFormGuests(Number(e.target.value))}
                         className="travel-planner-select"
+                        aria-label="Number of Guests"
                       >
                         <option value={1}>Solo Traveler</option>
                         <option value={2}>Couple / 2 Guests</option>
@@ -1029,6 +1033,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
                       value={formDestination}
                       onChange={(e) => setFormDestination(e.target.value)}
                       className="inquiry-input-field inquiry-select-field"
+                      aria-label="Target State or Country"
                     >
                       <optgroup label="🇮🇳 Indian States & Regions">
                         <option value="Rajasthan (Jaipur & Udaipur)">Rajasthan (Jaipur, Udaipur, Jodhpur)</option>
@@ -1064,6 +1069,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
                       value={formDuration}
                       onChange={(e) => setFormDuration(e.target.value)}
                       className="inquiry-input-field inquiry-select-field"
+                      aria-label="Trip Duration Length"
                     >
                       <option value="3-5 Days">3-5 Days Tour</option>
                       <option value="6-9 Days">6-9 Days Tour</option>
@@ -1088,6 +1094,7 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
                     value={formHotel}
                     onChange={(e) => setFormHotel(e.target.value)}
                     className="inquiry-input-field inquiry-select-field"
+                    aria-label="Accommodation Grade"
                   >
                     <option value="3 Star">3-Star Comfortable Lodging / Heritage Stay</option>
                     <option value="4 Star">4-Star Premium Haveli / Boutique Resort</option>
