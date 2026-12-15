@@ -109,11 +109,12 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
 
   // Auto rotate hero showcase slides
   useEffect(() => {
-    const timer = setInterval(() => {
+    // Restarts on every slide change so a manual pick gets the full duration
+    const timer = setTimeout(() => {
       setHeroSlide((prev) => (prev + 1) % 4);
     }, 4500);
-    return () => clearInterval(timer);
-  }, []);
+    return () => clearTimeout(timer);
+  }, [heroSlide]);
 
   // Track active section on scroll
   useEffect(() => {
@@ -421,9 +422,9 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
       {/* Top Utility bar */}
       <div className="travel-top-bar">
         <div className="travel-top-left">
-          <a href="tel:+919911949189" className="travel-top-item hover:text-indigo-600 transition">
+          <a href="tel:+918860150088" className="travel-top-item hover:text-indigo-600 transition">
             <Phone size={12} className="text-indigo-500" />
-            <span>+91 99119 49189</span>
+            <span>+91 88601 50088</span>
           </a>
           <a href="mailto:mail@innovabrains.com" className="travel-top-item hover:text-indigo-600 transition">
             <Mail size={12} className="text-indigo-500" />
@@ -454,16 +455,6 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
               <ArrowLeft size={14} />
               <span>Back</span>
             </button>
-            
-            <div className="travel-logo" onClick={() => scrollToSection('travel-overview')}>
-              <div className="travel-logo-img">
-                <Compass size={18} />
-              </div>
-              <div className="text-left">
-                <span className="travel-logo-text">Orchid Incoming</span>
-                <span className="travel-logo-sub">Innova Travel Platform</span>
-              </div>
-            </div>
           </div>
 
           {/* Navigation Direct CTA */}
@@ -678,6 +669,15 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
                       </div>
                     );
                   })}
+
+                  {/* Slide counter + progress bar (key restarts the animation each slide) */}
+                  <div className="travel-showcase-counter">
+                    {String(heroSlide + 1).padStart(2, '0')}
+                    <span>/ {String(heroShowcaseCards.length).padStart(2, '0')}</span>
+                  </div>
+                  <div className="travel-showcase-progress">
+                    <span key={heroSlide} className="travel-showcase-progress-fill" />
+                  </div>
                 </div>
 
                 {/* Hero Slide Thumbnails / Indicators */}
@@ -1153,9 +1153,9 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
 
         {/* Contact Info */}
         <div className="portal-footer-contact">
-          <a href="tel:+919911949189" className="portal-contact-item">
+          <a href="tel:+918860150088" className="portal-contact-item">
             <Phone size={12} className="portal-contact-icon" style={{ color: '#6366f1' }} />
-            <span>+91 99119 49189</span>
+            <span>+91 88601 50088</span>
           </a>
           <a href="mailto:mail@innovabrains.com" className="portal-contact-item">
             <Mail size={12} className="portal-contact-icon" style={{ color: '#6366f1' }} />

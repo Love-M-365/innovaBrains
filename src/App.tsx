@@ -222,8 +222,8 @@ export default function App() {
 
   {/* ── Contact ── */}
   <div className="footer-contact">
-    <a href="tel:+919911949189" className="footer-contact-item">
-      +91 99119 49189
+    <a href="tel:+918860150088" className="footer-contact-item">
+      +91 88601 50088
     </a>
     <span className="footer-contact-sep">·</span>
     <a href="mailto:mail@innovabrains.com" className="footer-contact-item">

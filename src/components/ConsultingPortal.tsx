@@ -726,9 +726,9 @@ export const ConsultingPortal: React.FC<ConsultingPortalProps> = ({ onBack }) =>
 
         {/* Contact Info */}
         <div className="portal-footer-contact">
-          <a href="tel:+919911949189" className="portal-contact-item">
+          <a href="tel:+918860150088" className="portal-contact-item">
             <Phone size={12} className="portal-contact-icon" style={{ color: '#F59E0B' }} />
-            <span>+91 99119 49189</span>
+            <span>+91 88601 50088</span>
           </a>
           <a href="mailto:mail@innovabrains.com" className="portal-contact-item">
             <Mail size={12} className="portal-contact-icon" style={{ color: '#F59E0B' }} />
