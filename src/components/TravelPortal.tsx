@@ -451,10 +451,22 @@ export const TravelPortal: React.FC<TravelPortalProps> = ({ onBack }) => {
       <nav className="travel-nav">
         <div className="travel-nav-top-row">
           <div className="travel-nav-left">
-            <button className="travel-btn-back" onClick={onBack} type="button" aria-label="Back to Portal Selection">
-              <ArrowLeft size={14} />
-              <span>Back</span>
-            </button>
+            <div
+              className="travel-logo"
+              onClick={() => scrollToSection('travel-overview')}
+              role="button"
+              tabIndex={0}
+              aria-label="Innova Brains Travel – back to top"
+              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') scrollToSection('travel-overview'); }}
+            >
+              <div className="travel-logo-img">
+                <Compass size={18} />
+              </div>
+              <div className="text-left">
+                <span className="travel-logo-text">Innova Brains</span>
+                <span className="travel-logo-sub">Travel</span>
+              </div>
+            </div>
           </div>
 
           {/* Navigation Direct CTA */}
